@@ -73,6 +73,18 @@ dotnet run --project .\StarlinkVpnManager\StarlinkVpnManager.csproj
 
 Import a WireGuard `.conf` profile, or select a sing-box JSON configuration from the dashboard. A valid VPN configuration and service credentials are not provided by this project.
 
+### Storefront prototype
+
+The independent Persian RTL storefront prototype lives in [`storefront/`](./storefront/). It uses React, TypeScript, and Vite and does not change or replace the Windows VPN application.
+
+```powershell
+cd .\storefront
+npm install
+npm run dev
+```
+
+The customer storefront is available at `/`; its separate management dashboard is at `/admin` and includes product/order summaries plus four selectable, responsive storefront templates. The selected template is saved in browser storage for this prototype. The admin interface is a visual prototype and has no authentication or server-side persistence yet. The storefront uses sample product and price data. Its Digikala and Torob buttons open product searches on those services; live catalog, inventory, or price synchronization is not implemented and requires authorized APIs or merchant feeds.
+
 ## Kill Switch Safety
 
 The kill switch is **off by default**. Enabling it changes the outbound policy for the Windows Domain, Private, and Public firewall profiles and requires an explicit confirmation followed by a UAC approval. To keep a full-tunnel VPN working, it permits outbound traffic on the detected WireGuard/sing-box tunnel interface and permits the resolved VPN server IP addresses for tunnel recovery. It disables existing locally managed outbound allow rules while active, then restores the saved firewall defaults and those rules when protection is switched off.
